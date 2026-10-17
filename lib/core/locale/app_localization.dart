@@ -26,7 +26,7 @@ class AppLocalizations {
   Future<bool> load() async {
     /// 1- Load the language JSON file from the "lang" folder
     final String jsonString = await rootBundle.loadString(
-      'locale/${locale.languageCode}.json',
+      'assets/locale/${locale.languageCode}.json',
     );
 
     /// 2- mapping the json string that we loaded from the file to json map

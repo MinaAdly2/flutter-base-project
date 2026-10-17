@@ -1,5 +1,5 @@
 import 'package:flutter_base_project/core/preferences/preferences_keys.dart';
-import 'package:flutter_base_project/utils/Preferences/preferences_utils.dart';
+import 'package:flutter_base_project/core/preferences/preferences_utils.dart';
 
 class PreferencesManager {
   Future<bool> clearData() async {

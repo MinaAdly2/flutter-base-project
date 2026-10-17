@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_base_project/core/locale/app_localization.dart';
+import 'package:flutter_base_project/core/locale/locale_app.dart';
 import 'package:flutter_base_project/core/locale/locale_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -42,36 +43,4 @@ class LocaleCubit extends Cubit<Locale> {
   }
 
   String get defaultSystemLocale => Platform.localeName.substring(0, 2);
-}
-
-enum LocaleApp {
-  en,
-  ar;
-
-  String mapToApiKey() {
-    switch (this) {
-      case LocaleApp.en:
-        return "english";
-      case LocaleApp.ar:
-        return "arabic";
-    }
-  }
-
-  String mapToPreferenceKey() {
-    switch (this) {
-      case LocaleApp.en:
-        return codeEn;
-      case LocaleApp.ar:
-        return codeAr;
-    }
-  }
-
-  static LocaleApp fromStringKey(String key) {
-    switch (key) {
-      case codeAr:
-        return LocaleApp.ar;
-      default:
-        return LocaleApp.en;
-    }
-  }
 }

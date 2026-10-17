@@ -1,4 +1,4 @@
-import 'package:flutter_base_project/core/locale/locale_cubit.dart';
+import 'package:flutter_base_project/core/locale/locale_app.dart';
 import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
 
 abstract class BaseLocaleRepository {
