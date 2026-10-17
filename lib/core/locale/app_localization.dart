@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_base_project/core/resources/app_assets.dart';
 import 'package:flutter_base_project/utils/build_type/build_type.dart';
 
 const codeEn = 'en';
@@ -24,9 +25,9 @@ class AppLocalizations {
   late Map<String, String> _localizedStrings;
 
   Future<bool> load() async {
-    /// 1- Load the language JSON file from the "lang" folder
+    /// 1- Load the language JSON file from the "assets/locale" folder
     final String jsonString = await rootBundle.loadString(
-      'assets/locale/${locale.languageCode}.json',
+      AppAssets.localeFile(locale.languageCode),
     );
 
     /// 2- mapping the json string that we loaded from the file to json map

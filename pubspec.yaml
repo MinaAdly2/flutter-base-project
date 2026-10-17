@@ -63,6 +63,10 @@ flutter:
 
   assets:
     - assets/locale/
+    - assets/images/
+    - assets/icons/
+    - assets/logos/
+    
 
   # To add assets to your application, add an assets section, like this:
   # assets:
