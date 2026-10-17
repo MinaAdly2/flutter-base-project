@@ -1,3 +1,8 @@
 {
-  "app_name": "App Name"
+  "app_name": "App Name",
+  "welcome_message": "Welcome to our app!",
+  "current_language": "Current language",
+  "change_language": "Change language",
+  "english": "English",
+  "arabic": "Arabic"
 }

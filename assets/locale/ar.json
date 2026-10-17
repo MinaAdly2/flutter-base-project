@@ -1,3 +1,8 @@
 {
-  "app_name": "App Name"
+  "app_name": "اسم التطبيق",
+  "welcome_message": "مرحباً بك في تطبيقنا!",
+  "current_language": "اللغة الحالية",
+  "change_language": "تغيير اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية"
 }

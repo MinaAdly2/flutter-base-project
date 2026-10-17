@@ -87,7 +87,9 @@ class _AppLocalizationsDelegate
   @override
   bool isSupported(Locale locale) {
     /// Include all of your supported language codes here
-    return AppLocalizations.supportedLocales.contains(locale);
+    return AppLocalizations.supportedLocales.any(
+      (supported) => supported.languageCode == locale.languageCode,
+    );
   }
 
   @override
