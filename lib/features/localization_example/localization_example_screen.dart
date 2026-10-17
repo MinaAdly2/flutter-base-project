@@ -4,6 +4,7 @@ import 'package:flutter_base_project/core/resources/app_localization_keys.dart';
 import 'package:flutter_base_project/core/locale/locale_app.dart';
 import 'package:flutter_base_project/core/locale/locale_cubit.dart';
 import 'package:flutter_base_project/core/extensions/localization_extension.dart';
+import 'package:flutter_base_project/core/theme/theme_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LocalizationExampleScreen extends StatelessWidget {
@@ -17,6 +18,16 @@ class LocalizationExampleScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(context.tr(LocalizationKeys.appName)),
+        actions: [
+          IconButton(
+            icon: Icon(
+              context.watch<ThemeCubit>().isDark
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            onPressed: () => context.read<ThemeCubit>().toggleTheme(),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(24),
@@ -56,6 +67,29 @@ class LocalizationExampleScreen extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 32),
+            Text(
+              context.tr(LocalizationKeys.changeTheme),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            SegmentedButton<ThemeMode>(
+              segments: [
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  icon: const Icon(Icons.light_mode),
+                  label: Text(context.tr(LocalizationKeys.lightTheme)),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  icon: const Icon(Icons.dark_mode),
+                  label: Text(context.tr(LocalizationKeys.darkTheme)),
+                ),
+              ],
+              selected: {context.watch<ThemeCubit>().state},
+              onSelectionChanged: (selection) =>
+                  context.read<ThemeCubit>().changeThemeMode(selection.first),
             ),
           ],
         ),

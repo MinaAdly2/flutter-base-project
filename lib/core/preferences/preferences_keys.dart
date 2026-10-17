@@ -1,5 +1,6 @@
 enum PreferencesKeys {
   lang,
+  themeMode,
   isLoggedIn,
   accessToken,
   expiresIn,

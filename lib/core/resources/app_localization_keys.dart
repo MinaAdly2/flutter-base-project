@@ -6,4 +6,7 @@ class LocalizationKeys {
   static const changeLanguage = 'change_language';
   static const english = 'english';
   static const arabic = 'arabic';
+  static const changeTheme = 'change_theme';
+  static const lightTheme = 'light_theme';
+  static const darkTheme = 'dark_theme';
 }

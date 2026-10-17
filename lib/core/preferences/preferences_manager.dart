@@ -4,8 +4,10 @@ import 'package:flutter_base_project/core/preferences/preferences_utils.dart';
 class PreferencesManager {
   Future<bool> clearData() async {
     final String? locale = await getLocale();
+    final String? themeMode = await getThemeMode();
     await PreferencesUtils.clearData();
     if (locale != null) await setLocale(locale);
+    if (themeMode != null) await setThemeMode(themeMode);
     await setShowOnboarding();
 
     return true;
@@ -17,6 +19,14 @@ class PreferencesManager {
 
   Future<String?> getLocale() async {
     return await PreferencesUtils.getString(PreferencesKeys.lang.name);
+  }
+
+  Future<bool> setThemeMode(String data) async {
+    return await PreferencesUtils.setString(PreferencesKeys.themeMode.name, data);
+  }
+
+  Future<String?> getThemeMode() async {
+    return await PreferencesUtils.getString(PreferencesKeys.themeMode.name);
   }
 
   Future<void> setLoggedIn() async {

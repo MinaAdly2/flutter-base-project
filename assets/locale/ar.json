@@ -4,5 +4,8 @@
   "current_language": "اللغة الحالية",
   "change_language": "تغيير اللغة",
   "english": "الإنجليزية",
-  "arabic": "العربية"
+  "arabic": "العربية",
+  "change_theme": "تغيير المظهر",
+  "light_theme": "فاتح",
+  "dark_theme": "داكن"
 }
