@@ -3,10 +3,10 @@ import 'package:flutter_base_project/core/locale/app_localization.dart';
 import 'package:flutter_base_project/core/locale/locale_cubit.dart';
 import 'package:flutter_base_project/core/locale/locale_repository.dart';
 import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
+import 'package:flutter_base_project/core/router/app_router.dart';
 import 'package:flutter_base_project/core/theme/app_theme.dart';
 import 'package:flutter_base_project/core/theme/theme_cubit.dart';
 import 'package:flutter_base_project/core/theme/theme_repository.dart';
-import 'package:flutter_base_project/features/localization_example/localization_example_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -36,7 +36,7 @@ class MyApp extends StatelessWidget {
       ],
       child: Builder(
         builder: (context) {
-          return MaterialApp(
+          return MaterialApp.router(
             title: 'Flutter Demo',
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
@@ -49,7 +49,7 @@ class MyApp extends StatelessWidget {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
-            home: const LocalizationExampleScreen(),
+            routerConfig: AppRouter.router,
           );
         },
       ),
