@@ -43,6 +43,8 @@ dependencies:
   flutter_widget_from_html: ^0.17.4
   shimmer: ^4.0.0
   flutter_screenutil: ^5.9.3
+  dio: ^5.11.1
+  requests_inspector: ^5.5.1
 
 dev_dependencies:
   flutter_test:
