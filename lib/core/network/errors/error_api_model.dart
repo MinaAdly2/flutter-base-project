@@ -38,6 +38,7 @@ class ErrorApiModel {
         codeError = 1013;
         break;
       case DioExceptionType.connectionError:
+        codeError = 1012;
         break;
       case DioExceptionType.unknown:
         if (dioError.message?.contains("SocketException") ?? false) {
@@ -47,8 +48,8 @@ class ErrorApiModel {
         codeError = 1014;
         break;
       case DioExceptionType.transformTimeout:
-        // TODO: Handle this case.
-        throw UnimplementedError();
+        codeError = 1003;
+        break;
     }
 
     return ErrorApiModel(
@@ -88,11 +89,4 @@ class ErrorApiModel {
       isMessageLocalizationKey: false,
     );
   }
-
-  factory ErrorApiModel.fromDetailsModel(DetailsModel detailsModel) =>
-      ErrorApiModel(
-        code: detailsModel.statusCode ?? 0,
-        message: detailsModel.message ?? "NO MESSAGE",
-        isMessageLocalizationKey: false,
-      );
 }

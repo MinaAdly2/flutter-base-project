@@ -16,7 +16,7 @@ class RefreshTokenApiManager {
   ) async {
     await dio
         .post(
-          ApiKeys.currentEnvironmentUrl + ApiKeys.loginUrl,
+          ApiKeys.refreshTokenUrl,
           data: refreshTokenSendModelApi.toMap(),
         )
         .then((response) async {

@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-bool isDevMode() => true;
 bool isDebugMode() => kDebugMode;
 bool isReleaseMode() => kReleaseMode;
 bool isProfileMode() => kProfileMode;

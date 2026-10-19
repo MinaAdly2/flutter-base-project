@@ -15,6 +15,8 @@ class LocaleDioExceptions {
         return LocalizationKeys.unauthorized;
       case 1006:
         return LocalizationKeys.forbidden;
+      case 1007:
+        return LocalizationKeys.notFound;
       case 1008:
         return LocalizationKeys.internalServerError;
       case 1009:

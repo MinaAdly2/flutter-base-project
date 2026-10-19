@@ -7,5 +7,20 @@
   "arabic": "Arabic",
   "change_theme": "Change theme",
   "light_theme": "Light",
-  "dark_theme": "Dark"
+  "dark_theme": "Dark",
+  "request_to_api_server_was_cancelled": "Request to the server was cancelled",
+  "connection_timeout_with_api_server": "Connection timeout with the server",
+  "receive_timeout_in_connection_with_api_server": "Receive timeout in connection with the server",
+  "send_timeout_in_connection_with_api_server": "Send timeout in connection with the server",
+  "bad_request": "Bad request",
+  "unauthorized": "Unauthorized",
+  "forbidden": "Forbidden",
+  "not_found": "Not found",
+  "internal_server_error": "Internal server error",
+  "bad_gateway": "Bad gateway",
+  "oops_something_went_wrong": "Oops, something went wrong",
+  "no_internet": "No internet connection",
+  "unexpected_error_occurred": "Unexpected error occurred",
+  "something_went_wrong": "Something went wrong",
+  "unknown_error": "Unknown error"
 }

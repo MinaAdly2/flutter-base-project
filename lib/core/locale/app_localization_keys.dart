@@ -9,4 +9,21 @@ class LocalizationKeys {
   static const changeTheme = 'change_theme';
   static const lightTheme = 'light_theme';
   static const darkTheme = 'dark_theme';
+
+  // Api errors
+  static const requestToApiServerWasCancelled = 'request_to_api_server_was_cancelled';
+  static const connectionTimeoutWithApiServer = 'connection_timeout_with_api_server';
+  static const receiveTimeoutInConnectionWithApiServer = 'receive_timeout_in_connection_with_api_server';
+  static const sendTimeoutInConnectionWithApiServer = 'send_timeout_in_connection_with_api_server';
+  static const badRequest = 'bad_request';
+  static const unauthorized = 'unauthorized';
+  static const forbidden = 'forbidden';
+  static const notFound = 'not_found';
+  static const internalServerError = 'internal_server_error';
+  static const badGateway = 'bad_gateway';
+  static const oopsSomethingWentWrong = 'oops_something_went_wrong';
+  static const noInternet = 'no_internet';
+  static const unexpectedErrorOccurred = 'unexpected_error_occurred';
+  static const somethingWentWrong = 'something_went_wrong';
+  static const unknownError = 'unknown_error';
 }

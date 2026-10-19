@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_base_project/core/extensions/string_extension.dart';
+import 'package:flutter_base_project/core/locale/app_localization.dart';
 import 'package:flutter_base_project/core/network/_base/refresh_token_api_manager.dart';
 import 'package:flutter_base_project/core/network/_base/request_form_data_interceptor.dart';
 import 'package:flutter_base_project/core/network/api_keys.dart';
@@ -16,14 +17,11 @@ class DioApiManager {
   final VoidCallback failToRefreshTokenCallback;
   final bool enableRequestsInspector;
 
-  //  dio instance to request token
   DioApiManager({
     required this.preferenceManager,
     required this.failToRefreshTokenCallback,
     this.enableRequestsInspector = false,
   });
-
-  bool canRefreshToken = true;
 
   final LogInterceptor _logInterceptor = LogInterceptor(
     responseBody: true,
@@ -35,130 +33,122 @@ class DioApiManager {
   );
   final _requestsInspectorInterceptor = RequestsInspectorInterceptor();
 
-  Dio get dioUnauthorized {
-    return DioOptions.dioInstance(optionsUnauthorized)
-      ..interceptors.clear()
-      ..interceptors.addAll([
-        _queuedInterceptorsWrapperUnauthorized,
-        if (isDebugMode()) ...[_logInterceptor, RequestFormDataInterceptor()],
-        if (enableRequestsInspector) _requestsInspectorInterceptor,
-      ]);
-  }
+  /// Dio instance for public endpoints (login, register, refresh token ...)
+  late final Dio dioUnauthorized = Dio(_baseOptions())
+    ..interceptors.addAll([
+      _localeInterceptor,
+      ..._commonInterceptors,
+    ]);
 
-  Dio get dio {
-    return DioOptions.dioInstance(options)
-      ..interceptors.clear()
-      ..interceptors.addAll([
-        _queuedInterceptorsWrapper,
-        if (isDebugMode()) ...[_logInterceptor, RequestFormDataInterceptor()],
-        if (enableRequestsInspector) _requestsInspectorInterceptor,
-      ]);
-  }
+  /// Dio instance for endpoints that need the access token
+  late final Dio dio = Dio(_baseOptions())
+    ..interceptors.addAll([
+      _localeInterceptor,
+      _authInterceptor,
+      ..._commonInterceptors,
+    ]);
 
-  // todo --> handle this in a different class ...
-  QueuedInterceptorsWrapper get _queuedInterceptorsWrapper {
-    return QueuedInterceptorsWrapper(
+  List<Interceptor> get _commonInterceptors => [
+    if (isDebugMode()) ...[_logInterceptor, RequestFormDataInterceptor()],
+    if (enableRequestsInspector) _requestsInspectorInterceptor,
+  ];
+
+  BaseOptions _baseOptions() => BaseOptions(
+    baseUrl: ApiKeys.baseUrl,
+    connectTimeout: ApiKeys.connectTimeout,
+    receiveTimeout: ApiKeys.receiveTimeout,
+    sendTimeout: ApiKeys.sendTimeout,
+    headers: {ApiKeys.accept: ApiKeys.applicationJson},
+  );
+
+  InterceptorsWrapper get _localeInterceptor {
+    return InterceptorsWrapper(
       onRequest: (request, handler) async {
-        final String language = await preferenceManager.getLocale() ?? "ar";
-        if (request.headers[ApiKeys.locale] != language) {
-          request.headers[ApiKeys.locale] = language;
-        }
-        final String? token = await preferenceManager.getAccessToken();
-        if (!token.isNullOrEmpty) {
-          if (request.headers[ApiKeys.authorization] == null) {
-            request.headers[ApiKeys.authorization] =
-                '${ApiKeys.keyBearer} $token';
-          }
-        }
+        final String language = await preferenceManager.getLocale() ?? codeEn;
+        request.headers[ApiKeys.locale] = language;
+        request.headers[ApiKeys.acceptLanguage] = language;
         return handler.next(request);
       },
-      onResponse: (e, handler) {
-        if (e.statusCode == 200) {
-          canRefreshToken = true;
+    );
+  }
+
+  // Queued so that concurrent 401 errors wait for a single refresh call
+  QueuedInterceptorsWrapper get _authInterceptor {
+    return QueuedInterceptorsWrapper(
+      onRequest: (request, handler) async {
+        final String? token = await preferenceManager.getAccessToken();
+        if (!token.isNullOrEmpty &&
+            request.headers[ApiKeys.authorization] == null) {
+          request.headers[ApiKeys.authorization] = _bearer(token!);
         }
-        return handler.next(e);
+        return handler.next(request);
       },
       onError: (error, handler) async {
         // Assume 401 stands for token expired
-        if (error.response?.statusCode == 401 && canRefreshToken) {
-          canRefreshToken = false;
-          final options = error.response!.requestOptions;
-          final String? refreshToken = (await preferenceManager
-              .getRefreshToken());
-          if (refreshToken == null) {
-            handler.reject(error);
-            failToRefreshTokenCallback();
-            return;
-          }
-          await RefreshTokenApiManager(dioUnauthorized).refreshTokenApi(
-            RefreshTokenSendModelApi(refreshToken),
-            (refreshTokenWrapper) async {
-              // update token
-              await preferenceManager.setTokenData(
-                refreshTokenWrapper.data!.accessToken,
-                refreshTokenWrapper.data!.refreshToken,
-                refreshTokenWrapper.data!.expiresIn,
-              );
-              options.headers[ApiKeys.authorization] =
-                  '${ApiKeys.keyBearer} ${refreshTokenWrapper.data!.accessToken}';
-              await dio
-                  .fetch(options)
-                  .then(
-                    (r) => handler.resolve(r),
-                    onError: (e) {
-                      handler.reject(e);
-                    },
-                  );
-            },
-            (errorApiModel) {
-              handler.reject(error);
-              failToRefreshTokenCallback();
-            },
-          );
+        if (error.response?.statusCode != 401) {
+          return handler.next(error);
+        }
+
+        final RequestOptions options = error.requestOptions;
+        final String? currentToken = await preferenceManager.getAccessToken();
+
+        // Token was already refreshed by a previous queued request -> just retry
+        if (!currentToken.isNullOrEmpty &&
+            options.headers[ApiKeys.authorization] != _bearer(currentToken!)) {
+          options.headers[ApiKeys.authorization] = _bearer(currentToken);
+          return _retry(options, handler, error);
+        }
+
+        final String? refreshToken = await preferenceManager.getRefreshToken();
+        if (refreshToken.isNullOrEmpty) {
+          handler.reject(error);
+          failToRefreshTokenCallback();
           return;
         }
-        return handler.next(error);
+
+        await RefreshTokenApiManager(dioUnauthorized).refreshTokenApi(
+          RefreshTokenSendModelApi(refreshToken!),
+          (refreshTokenWrapper) async {
+            final data = refreshTokenWrapper.data;
+            if (data == null) {
+              handler.reject(error);
+              failToRefreshTokenCallback();
+              return;
+            }
+            await preferenceManager.setTokenData(
+              data.accessToken,
+              data.refreshToken,
+              data.expiresIn,
+            );
+            options.headers[ApiKeys.authorization] = _bearer(data.accessToken);
+            await _retry(options, handler, error);
+          },
+          (errorApiModel) {
+            handler.reject(error);
+            failToRefreshTokenCallback();
+          },
+        );
       },
     );
   }
 
-  QueuedInterceptorsWrapper get _queuedInterceptorsWrapperUnauthorized {
-    return QueuedInterceptorsWrapper(
-      onRequest: (request, handler) async {
-        final String? language = await preferenceManager.getLocale();
-        if (request.headers[ApiKeys.locale] != language) {
-          request.headers[ApiKeys.locale] = language ?? "en";
-        }
-        if (request.headers[ApiKeys.acceptLanguage] != language) {
-          request.headers[ApiKeys.acceptLanguage] = language ?? "en";
-        }
-        return handler.next(request);
-      },
-    );
+  // Retry with [dioUnauthorized] so a second 401 doesn't re-enter the
+  // queued auth interceptor (which would deadlock / loop)
+  Future<void> _retry(
+    RequestOptions options,
+    ErrorInterceptorHandler handler,
+    DioException originalError,
+  ) async {
+    try {
+      final response = await dioUnauthorized.fetch(options);
+      handler.resolve(response);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) failToRefreshTokenCallback();
+      handler.reject(e);
+    } catch (_) {
+      handler.reject(originalError);
+    }
   }
 
-  DioOptions options = DioOptions();
-  DioOptions optionsUnauthorized = DioOptions();
-}
-
-class DioOptions extends BaseOptions {
-  @override
-  Map<String, dynamic> get headers {
-    final Map<String, dynamic> header = {};
-
-    header.putIfAbsent(ApiKeys.accept, () => ApiKeys.applicationJson);
-
-    return header;
-  }
-
-  @override
-  String get baseUrl => AppConfigUtils.baseUrl;
-
-  static Dio? dio;
-
-  static Dio dioInstance(BaseOptions options) {
-    dio ??= Dio(options);
-
-    return dio!;
-  }
+  String _bearer(String token) => '${ApiKeys.keyBearer} $token';
 }

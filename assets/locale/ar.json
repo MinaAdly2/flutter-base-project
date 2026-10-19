@@ -7,5 +7,20 @@
   "arabic": "العربية",
   "change_theme": "تغيير المظهر",
   "light_theme": "فاتح",
-  "dark_theme": "داكن"
+  "dark_theme": "داكن",
+  "request_to_api_server_was_cancelled": "تم إلغاء الطلب إلى الخادم",
+  "connection_timeout_with_api_server": "انتهت مهلة الاتصال بالخادم",
+  "receive_timeout_in_connection_with_api_server": "انتهت مهلة استقبال البيانات من الخادم",
+  "send_timeout_in_connection_with_api_server": "انتهت مهلة إرسال البيانات إلى الخادم",
+  "bad_request": "طلب غير صالح",
+  "unauthorized": "غير مصرح",
+  "forbidden": "ممنوع الوصول",
+  "not_found": "غير موجود",
+  "internal_server_error": "خطأ داخلي في الخادم",
+  "bad_gateway": "خطأ في البوابة",
+  "oops_something_went_wrong": "عذراً، حدث خطأ ما",
+  "no_internet": "لا يوجد اتصال بالإنترنت",
+  "unexpected_error_occurred": "حدث خطأ غير متوقع",
+  "something_went_wrong": "حدث خطأ ما",
+  "unknown_error": "خطأ غير معروف"
 }
