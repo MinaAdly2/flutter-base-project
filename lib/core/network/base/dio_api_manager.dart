@@ -4,8 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_base_project/core/extensions/string_extension.dart';
 import 'package:flutter_base_project/core/locale/app_localization.dart';
-import 'package:flutter_base_project/core/network/_base/refresh_token_api_manager.dart';
-import 'package:flutter_base_project/core/network/_base/request_form_data_interceptor.dart';
+import 'package:flutter_base_project/core/network/base/refresh_token_api_manager.dart';
+import 'package:flutter_base_project/core/network/base/request_form_data_interceptor.dart';
 import 'package:flutter_base_project/core/network/api_keys.dart';
 import 'package:flutter_base_project/core/network/refresh_token/refresh_token_send_model_api.dart';
 import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
@@ -35,10 +35,7 @@ class DioApiManager {
 
   /// Dio instance for public endpoints (login, register, refresh token ...)
   late final Dio dioUnauthorized = Dio(_baseOptions())
-    ..interceptors.addAll([
-      _localeInterceptor,
-      ..._commonInterceptors,
-    ]);
+    ..interceptors.addAll([_localeInterceptor, ..._commonInterceptors]);
 
   /// Dio instance for endpoints that need the access token
   late final Dio dio = Dio(_baseOptions())
