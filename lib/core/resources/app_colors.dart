@@ -34,7 +34,40 @@ class AppColors {
   static const Color white = Colors.white;
   static const Color grey = Colors.grey;
   static const Color transparent = Colors.transparent;
+  static const Color red = Colors.red;
 
   static const Color primary = black;
   static const Color secondary = white;
+
+  static const Color whisper = Color(0xffEBEBF4);
+  static const Color wildSand = Color(0xffEBEBF4);
+  static const Color geyser = Color(0xffDEE2E6);
+
+  // =========================
+  // Pagination
+  // =========================
+  static const paginationLoadingBackground = white;
+
+  // =========================
+  // Bottom Sheet
+  // =========================
+
+  static const Color bottomSheetDivider = grey;
+  static const Color bottomSheetCloseIconBackground = grey;
+  static const Color bottomSheetCloseIcon = grey;
+
+  // =========================
+  // Bottom Sheet
+  // =========================
+  static const Color shimmerBase = whisper;
+  static const Color shimmerHighlight = wildSand;
+
+  // =========================
+  // Text Form Field
+  // =========================
+  static const Color hintTextColor = grey;
+  static const Color cursorColor = geyser;
+  static const Color enabledAppFormFieldBorder = geyser;
+  static const Color formFieldErrorBorder = red;
+  static const Color formFieldFocusBorder = geyser;
 }
