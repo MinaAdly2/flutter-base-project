@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_base_project/core/di/dependency_injection.dart';
 import 'package:flutter_base_project/core/locale/app_localization.dart';
@@ -9,10 +10,11 @@ import 'package:flutter_base_project/core/theme/theme_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:requests_inspector/requests_inspector.dart';
 
 void main() {
   setupDependencyInjection();
-  runApp(const MyApp());
+  runApp(const RequestsInspector(enabled: kDebugMode, child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {

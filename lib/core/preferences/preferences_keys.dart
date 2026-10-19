@@ -3,7 +3,7 @@ enum PreferencesKeys {
   themeMode,
   isLoggedIn,
   accessToken,
-  expiresIn,
+  tokenExpiresAt,
   refreshToken,
   name,
   id,

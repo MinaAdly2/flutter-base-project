@@ -52,6 +52,18 @@ class ErrorApiModel {
         break;
     }
 
+    // Prefer the backend message (e.g. "Email already taken") when it exists
+    final String? serverMessage = dioError.type == DioExceptionType.badResponse
+        ? ErrorApiHelper.extractServerMessage(dioError.response?.data)
+        : null;
+    if (serverMessage != null) {
+      return ErrorApiModel(
+        code: codeError,
+        isMessageLocalizationKey: false,
+        message: serverMessage,
+      );
+    }
+
     return ErrorApiModel(
       code: codeError,
       isMessageLocalizationKey: true,
@@ -81,11 +93,14 @@ class ErrorApiModel {
   }
 
   factory ErrorApiModel.fromLoginJson(DioException error) {
-    final Map<String, dynamic> extractedData =
-        error.response?.data as Map<String, dynamic>;
+    final String? serverMessage = ErrorApiHelper.extractServerMessage(
+      error.response?.data,
+    );
+    // No response / no message (timeout, no internet ...) -> generic mapping
+    if (serverMessage == null) return ErrorApiModel.fromDioError(error);
     return ErrorApiModel(
       code: error.response?.statusCode ?? 1007,
-      message: extractedData["message"],
+      message: serverMessage,
       isMessageLocalizationKey: false,
     );
   }

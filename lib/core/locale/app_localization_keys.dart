@@ -21,6 +21,9 @@ class LocalizationKeys {
   static const notFound = 'not_found';
   static const internalServerError = 'internal_server_error';
   static const badGateway = 'bad_gateway';
+  static const validationError = 'validation_error';
+  static const tooManyRequests = 'too_many_requests';
+  static const serviceUnavailable = 'service_unavailable';
   static const oopsSomethingWentWrong = 'oops_something_went_wrong';
   static const noInternet = 'no_internet';
   static const unexpectedErrorOccurred = 'unexpected_error_occurred';

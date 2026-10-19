@@ -1,11 +1,13 @@
 import 'package:flutter_base_project/core/preferences/preferences_keys.dart';
 import 'package:flutter_base_project/core/preferences/preferences_utils.dart';
+import 'package:flutter_base_project/core/preferences/secure_storage_utils.dart';
 
 class PreferencesManager {
   Future<bool> clearData() async {
     final String? locale = await getLocale();
     final String? themeMode = await getThemeMode();
     await PreferencesUtils.clearData();
+    await SecureStorageUtils.clearData();
     if (locale != null) await setLocale(locale);
     if (themeMode != null) await setThemeMode(themeMode);
     await setShowOnboarding();
@@ -37,37 +39,48 @@ class PreferencesManager {
     return await PreferencesUtils.getBool(PreferencesKeys.isLoggedIn.name);
   }
 
+  // Tokens are kept in secure storage, not in plain shared preferences
   Future<void> setAccessToken(String data) async {
-    await PreferencesUtils.setString(PreferencesKeys.accessToken.name, data);
+    await SecureStorageUtils.setString(PreferencesKeys.accessToken.name, data);
   }
 
   Future<String?> getAccessToken() async {
-    return await PreferencesUtils.getString(PreferencesKeys.accessToken.name);
+    return await SecureStorageUtils.getString(PreferencesKeys.accessToken.name);
   }
 
   Future<void> setRefreshToken(String data) async {
-    await PreferencesUtils.setString(PreferencesKeys.refreshToken.name, data);
+    await SecureStorageUtils.setString(PreferencesKeys.refreshToken.name, data);
   }
 
   Future<String?> getRefreshToken() async {
-    return await PreferencesUtils.getString(PreferencesKeys.refreshToken.name);
+    return await SecureStorageUtils.getString(
+      PreferencesKeys.refreshToken.name,
+    );
   }
 
-  Future<void> setExpiresToken(int data) async {
-    await PreferencesUtils.setInt(PreferencesKeys.expiresIn.name, data);
+  /// [expiresAt] is an absolute time, not the raw `expires_in` seconds
+  Future<void> setTokenExpiresAt(DateTime expiresAt) async {
+    await PreferencesUtils.setInt(
+      PreferencesKeys.tokenExpiresAt.name,
+      expiresAt.millisecondsSinceEpoch,
+    );
   }
 
-  Future<int?> getExpiresToken() async {
-    return await PreferencesUtils.getInt(PreferencesKeys.expiresIn.name);
+  Future<DateTime?> getTokenExpiresAt() async {
+    final int? millis = await PreferencesUtils.getInt(
+      PreferencesKeys.tokenExpiresAt.name,
+    );
+    return millis == null ? null : DateTime.fromMillisecondsSinceEpoch(millis);
   }
 
+  /// [expiresIn] is the token lifetime in seconds as returned by the api
   Future<void> setTokenData(
     String accessToken,
     String? refreshToken,
     int expiresIn,
   ) async {
     await setAccessToken(accessToken);
-    await setExpiresToken(expiresIn);
+    await setTokenExpiresAt(DateTime.now().add(Duration(seconds: expiresIn)));
     if (refreshToken != null) {
       await setRefreshToken(refreshToken);
     }

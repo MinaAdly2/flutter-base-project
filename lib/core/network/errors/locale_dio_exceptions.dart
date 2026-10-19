@@ -33,6 +33,12 @@ class LocaleDioExceptions {
         return LocalizationKeys.somethingWentWrong;
       case 1015:
         return LocalizationKeys.unknownError;
+      case 1016:
+        return LocalizationKeys.validationError;
+      case 1017:
+        return LocalizationKeys.tooManyRequests;
+      case 1018:
+        return LocalizationKeys.serviceUnavailable;
       default:
         return LocalizationKeys.unknownError;
     }
