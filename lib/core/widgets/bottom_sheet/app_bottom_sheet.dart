@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_base_project/core/extensions/screen_sizer_extension.dart';
 import 'package:flutter_base_project/core/resources/app_colors.dart';
-import 'package:flutter_base_project/utils/app_bottom_sheet/base_bottom_sheet.dart';
+import 'package:flutter_base_project/core/widgets/bottom_sheet/base_bottom_sheet.dart';
 
 class AppBottomSheet {
   static Future<void> openAppBottomSheet({

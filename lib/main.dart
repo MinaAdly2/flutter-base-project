@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_base_project/core/di/dependency_injection.dart';
 import 'package:flutter_base_project/core/locale/app_localization.dart';
 import 'package:flutter_base_project/core/locale/locale_cubit.dart';
-import 'package:flutter_base_project/core/locale/locale_repository.dart';
-import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
 import 'package:flutter_base_project/core/resources/app_constants.dart';
 import 'package:flutter_base_project/core/router/app_router.dart';
 import 'package:flutter_base_project/core/theme/app_theme.dart';
 import 'package:flutter_base_project/core/theme/theme_cubit.dart';
-import 'package:flutter_base_project/core/theme/theme_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() {
+  setupDependencyInjection();
   runApp(const MyApp());
 }
 
@@ -21,20 +20,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final preferencesManager = PreferencesManager();
-
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (_) => LocaleCubit(
-            LocaleRepository(preferenceManager: preferencesManager),
-          ),
-        ),
-        BlocProvider(
-          create: (_) => ThemeCubit(
-            ThemeRepository(preferenceManager: preferencesManager),
-          ),
-        ),
+        BlocProvider(create: (_) => getIt<LocaleCubit>()),
+        BlocProvider(create: (_) => getIt<ThemeCubit>()),
       ],
       child: ScreenUtilInit(
         designSize: AppConstants.designSize,
