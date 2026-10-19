@@ -85,7 +85,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       onChanged: widget.onChanged,
       onFieldSubmitted: widget.onFieldSubmitted,
       onSaved: widget.onSaved,
-      style: context.textTheme.bodyLarge,
+
       decoration: InputDecoration(
         fillColor: widget.fillColor,
         filled: widget.fillColor != null ? true : false,
@@ -99,9 +99,15 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         hintText: widget.hintText,
 
         labelText: widget.labelText,
-        labelStyle: context.textTheme.bodyMedium,
-        floatingLabelStyle: context.textTheme.labelSmall,
-        hintStyle: context.textTheme.bodyMedium,
+        labelStyle: context.textTheme.bodyMedium?.copyWith(
+          color: AppColors.grey,
+        ),
+        floatingLabelStyle: context.textTheme.labelSmall?.copyWith(
+          color: AppColors.grey,
+        ),
+        hintStyle: context.textTheme.bodyMedium?.copyWith(
+          color: widget.hintColor ?? AppColors.grey,
+        ),
         prefixIcon: widget.prefixIcon,
         suffixIcon: widget.isPassword
             ? IconButton(
