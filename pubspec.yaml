@@ -42,7 +42,7 @@ dependencies:
   go_router: ^18.1.0
   flutter_widget_from_html: ^0.17.4
   shimmer: ^4.0.0
-  flutter_screenutil_plus: ^2.0.0
+  flutter_screenutil: ^5.9.3
 
 dev_dependencies:
   flutter_test:
