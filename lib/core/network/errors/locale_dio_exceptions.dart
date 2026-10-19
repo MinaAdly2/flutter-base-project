@@ -1,4 +1,4 @@
-import 'package:flutter_base_project/core/locale/app_localization_keys.dart';
+import 'package:flutter_base_project/core/locale/localization_keys.dart';
 
 class LocaleDioExceptions {
   static String getLocaleMessage(int code) {

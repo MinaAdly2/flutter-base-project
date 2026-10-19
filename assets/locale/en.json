@@ -25,5 +25,13 @@
   "no_internet": "No internet connection",
   "unexpected_error_occurred": "Unexpected error occurred",
   "something_went_wrong": "Something went wrong",
-  "unknown_error": "Unknown error"
+  "unknown_error": "Unknown error",
+  "required": "This field is required",
+  "wrong_format": "Invalid format",
+  "enter_number_less_than": "Please enter a number less than or equal to",
+  "email_invalid": "Please enter a valid email",
+  "phone_number_invalid": "Please enter a valid phone number",
+  "password_match": "Passwords do not match",
+  "name_invalid": "Please enter a valid name",
+  "check_otp_code": "Please check the verification code"
 }

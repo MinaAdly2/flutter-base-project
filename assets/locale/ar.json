@@ -25,5 +25,13 @@
   "no_internet": "لا يوجد اتصال بالإنترنت",
   "unexpected_error_occurred": "حدث خطأ غير متوقع",
   "something_went_wrong": "حدث خطأ ما",
-  "unknown_error": "خطأ غير معروف"
+  "unknown_error": "خطأ غير معروف",
+  "required": "هذا الحقل مطلوب",
+  "wrong_format": "صيغة غير صحيحة",
+  "enter_number_less_than": "يرجى إدخال رقم أقل من أو يساوي",
+  "email_invalid": "يرجى إدخال بريد إلكتروني صحيح",
+  "phone_number_invalid": "يرجى إدخال رقم هاتف صحيح",
+  "password_match": "كلمتا المرور غير متطابقتين",
+  "name_invalid": "يرجى إدخال اسم صحيح",
+  "check_otp_code": "يرجى التحقق من رمز التحقق"
 }

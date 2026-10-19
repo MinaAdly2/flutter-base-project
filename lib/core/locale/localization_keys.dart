@@ -29,4 +29,14 @@ class LocalizationKeys {
   static const unexpectedErrorOccurred = 'unexpected_error_occurred';
   static const somethingWentWrong = 'something_went_wrong';
   static const unknownError = 'unknown_error';
+
+  // Validation
+  static const required = 'required';
+  static const wrongFormat = 'wrong_format';
+  static const enterNumberlessThan = 'enter_number_less_than';
+  static const emailInvalid = 'email_invalid';
+  static const phoneNumberInvalid = 'phone_number_invalid';
+  static const passwordMatch = 'password_match';
+  static const nameInvalid = 'name_invalid';
+  static const checkOtpCode = 'check_otp_code';
 }

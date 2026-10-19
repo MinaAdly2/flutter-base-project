@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_base_project/core/locale/app_localization.dart';
-import 'package:flutter_base_project/core/locale/app_localization_keys.dart';
+import 'package:flutter_base_project/core/locale/localization_keys.dart';
 import 'package:flutter_base_project/core/locale/locale_app.dart';
 import 'package:flutter_base_project/core/locale/locale_cubit.dart';
 import 'package:flutter_base_project/core/extensions/localization_extension.dart';
