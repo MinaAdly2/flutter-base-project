@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_base_project/core/bloc/app_bloc_observer.dart';
 import 'package:flutter_base_project/core/di/dependency_injection.dart';
 import 'package:flutter_base_project/core/locale/app_localization.dart';
 import 'package:flutter_base_project/core/locale/locale_cubit.dart';
@@ -14,6 +15,7 @@ import 'package:requests_inspector/requests_inspector.dart';
 
 void main() {
   setupDependencyInjection();
+  if (kDebugMode) Bloc.observer = const AppBlocObserver();
   runApp(const RequestsInspector(enabled: kDebugMode, child: MyApp()));
 }
 
