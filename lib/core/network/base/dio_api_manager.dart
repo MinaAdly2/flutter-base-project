@@ -10,7 +10,7 @@ import 'package:flutter_base_project/core/network/api_keys.dart';
 import 'package:flutter_base_project/core/network/refresh_token/refresh_token_send_model_api.dart';
 import 'package:flutter_base_project/core/network/refresh_token/refresh_token_successful_response.dart';
 import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
-import 'package:flutter_base_project/core/utils/build_type.dart';
+import 'package:flutter_base_project/flavor_config/app_config_utils.dart';
 import 'package:requests_inspector/requests_inspector.dart';
 
 class DioApiManager {
@@ -54,12 +54,15 @@ class DioApiManager {
     ]);
 
   List<Interceptor> get _commonInterceptors => [
-    if (isDebugMode()) ...[_logInterceptor, RequestFormDataInterceptor()],
+    if (AppConfigUtils.showNetworkLog) ...[
+      _logInterceptor,
+      RequestFormDataInterceptor(),
+    ],
     if (enableRequestsInspector) _requestsInspectorInterceptor,
   ];
 
   BaseOptions _baseOptions() => BaseOptions(
-    baseUrl: ApiKeys.baseUrl,
+    baseUrl: AppConfigUtils.baseUrl,
     connectTimeout: ApiKeys.connectTimeout,
     receiveTimeout: ApiKeys.receiveTimeout,
     sendTimeout: ApiKeys.sendTimeout,
@@ -107,7 +110,8 @@ class DioApiManager {
         }
 
         final RequestOptions options = error.requestOptions;
-        final Object? usedAuthorization = options.headers[ApiKeys.authorization];
+        final Object? usedAuthorization =
+            options.headers[ApiKeys.authorization];
 
         // Request was sent without a token -> nothing to refresh
         if (usedAuthorization == null) return handler.next(error);

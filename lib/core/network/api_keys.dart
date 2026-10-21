@@ -15,8 +15,11 @@ class ApiKeys {
   static const String acceptLanguage = "Accept-Language";
 
   // URLs
-  // todo --> replace with the real api base url
-  static const String baseUrl = "https://api.example.com/";
+
+  // TODO: Replace with the real api base urls
+  static const String baseUrlDevelopment = "https://dev-api.example.com/";
+  static const String baseUrlStaging = "https://staging-api.example.com/";
+  static const String baseUrlProduction = "https://api.example.com/";
 
   static const String refreshTokenUrl = "auth/refresh";
 }

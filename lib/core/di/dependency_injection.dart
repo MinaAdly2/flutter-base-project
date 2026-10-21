@@ -1,10 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_base_project/core/locale/locale_cubit.dart';
 import 'package:flutter_base_project/core/locale/locale_repository.dart';
 import 'package:flutter_base_project/core/network/base/dio_api_manager.dart';
 import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
 import 'package:flutter_base_project/core/theme/theme_cubit.dart';
 import 'package:flutter_base_project/core/theme/theme_repository.dart';
+import 'package:flutter_base_project/flavor_config/app_config_utils.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -17,10 +17,10 @@ void setupDependencyInjection() {
   getIt.registerLazySingleton<DioApiManager>(
     () => DioApiManager(
       preferenceManager: getIt(),
-      enableRequestsInspector: kDebugMode,
+      enableRequestsInspector: AppConfigUtils.enableRequestsInspector,
       failToRefreshTokenCallback: () async {
         await getIt<PreferencesManager>().clearData();
-        // todo --> navigate to login screen once it exists
+        // TODO: Navigate to login screen once it exists
       },
     ),
   );

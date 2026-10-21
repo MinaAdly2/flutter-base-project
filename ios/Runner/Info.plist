@@ -6,8 +6,12 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<!-- TODO: Per-flavor values (APP_DISPLAY_NAME, PRODUCT_BUNDLE_IDENTIFIER) live in the Runner target build settings
+	     (Debug/Release/Profile-<flavor>). Replace the placeholder bundle IDs com.example.flutterBaseProject(.development/.staging). -->
+	<!-- TODO: Replace the placeholder icons in Assets.xcassets/AppIcon-<flavor>.appiconset (currently copies of AppIcon). -->
+	<!-- TODO: Set the development team and a provisioning profile for each flavor's bundle ID in Xcode (Signing & Capabilities). -->
 	<key>CFBundleDisplayName</key>
-	<string>Flutter Base Project</string>
+	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

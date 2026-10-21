@@ -29,6 +29,24 @@ android {
         versionName = flutter.versionName
     }
 
+    // TODO: Replace the placeholder applicationIds below with the real base ID (keep the .development / .staging suffixes).
+    // TODO: Replace the placeholder launcher icons in src/<flavor>/res/mipmap-*/ (currently copies of the main icon).
+    flavorDimensions += "default"
+    productFlavors {
+        create("production") {
+            dimension = "default"
+            applicationId = "com.example.flutter_base_project"
+        }
+        create("development") {
+            dimension = "default"
+            applicationId = "com.example.flutter_base_project.development"
+        }
+        create("staging") {
+            dimension = "default"
+            applicationId = "com.example.flutter_base_project.staging"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
