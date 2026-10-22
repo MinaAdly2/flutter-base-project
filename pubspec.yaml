@@ -47,6 +47,9 @@ dependencies:
   requests_inspector: ^5.5.1
   flutter_secure_storage: ^11.2.0
   flutter_flavor: ^3.1.4
+  equatable: ^3.0.0
+  flutter_svg: ^2.3.0
+  cached_network_image: ^4.0.5
 
 dev_dependencies:
   flutter_test:
