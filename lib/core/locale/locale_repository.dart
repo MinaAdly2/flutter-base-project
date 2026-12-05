@@ -1,17 +1,17 @@
 import 'package:flutter_base_project/core/locale/locale_app.dart';
 import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
 
-abstract class BaseLocaleRepository {
+abstract class LocaleRepository {
   Future<void> changeLanguageLocal(LocaleApp localeApp);
   Future<String?> getLanguageLocal();
   Future<void> changeLanguageApi(LocaleApp localeApp);
   Future<void> updateLanguageInfo(LocaleApp localeApp);
 }
 
-class LocaleRepository implements BaseLocaleRepository {
+class LocaleRepositoryImpl implements LocaleRepository {
   final PreferencesManager preferenceManager;
 
-  LocaleRepository({required this.preferenceManager});
+  LocaleRepositoryImpl({required this.preferenceManager});
 
   @override
   Future<void> changeLanguageLocal(LocaleApp localeApp) async {

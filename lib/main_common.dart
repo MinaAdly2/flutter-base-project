@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_base_project/core/bloc/app_bloc_observer.dart';
 import 'package:flutter_base_project/core/di/dependency_injection.dart';
+import 'package:flutter_base_project/core/extensions/localization_extension.dart';
 import 'package:flutter_base_project/core/locale/app_localization.dart';
 import 'package:flutter_base_project/core/locale/locale_cubit.dart';
+import 'package:flutter_base_project/core/locale/localization_keys.dart';
 import 'package:flutter_base_project/core/resources/app_constants.dart';
 import 'package:flutter_base_project/core/router/app_router.dart';
 import 'package:flutter_base_project/core/theme/app_theme.dart';
@@ -18,6 +20,7 @@ import 'package:requests_inspector/requests_inspector.dart';
 void mainCommon(BaseFlavorConfig flavorConfig) async {
   flavorConfig.setFlavorConfig();
   WidgetsFlutterBinding.ensureInitialized();
+
   setupDependencyInjection();
   if (AppConfigUtils.showBlocLog) Bloc.observer = const AppBlocObserver();
   runApp(
@@ -44,7 +47,7 @@ class MyApp extends StatelessWidget {
         splitScreenMode: true,
         builder: (context, _) {
           return MaterialApp.router(
-            title: 'Flutter Demo',
+            onGenerateTitle: (context) => context.tr(LocalizationKeys.appName),
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: context.watch<ThemeCubit>().state,

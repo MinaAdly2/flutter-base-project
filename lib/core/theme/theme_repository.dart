@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_base_project/core/preferences/preferences_manager.dart';
 
-abstract class BaseThemeRepository {
+abstract class ThemeRepository {
   Future<void> saveThemeMode(ThemeMode themeMode);
   Future<ThemeMode> getThemeMode();
 }
 
-class ThemeRepository implements BaseThemeRepository {
+class ThemeRepositoryImpl implements ThemeRepository {
   final PreferencesManager preferenceManager;
 
-  const ThemeRepository({required this.preferenceManager});
+  const ThemeRepositoryImpl({required this.preferenceManager});
 
   @override
   Future<void> saveThemeMode(ThemeMode themeMode) async {

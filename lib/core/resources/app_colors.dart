@@ -42,6 +42,18 @@ class AppColors {
   static const Color whisper = Color(0xffEBEBF4);
   static const Color wildSand = Color(0xffEBEBF4);
   static const Color geyser = Color(0xffDEE2E6);
+  static const Color doveGray = Color(0xff6B6B6B);
+  static const Color silverChalice = Color(0xffA3A3A3);
+  static const Color mineShaft = Color(0xff2B2B2B);
+  static const Color codGray = Color(0xff121212);
+
+  // =========================
+  // Status (used by AppColorsExtension, light / dark variants)
+  // =========================
+  static const Color successLight = Color(0xff2E7D32);
+  static const Color successDark = Color(0xff81C784);
+  static const Color warningLight = Color(0xffED6C02);
+  static const Color warningDark = Color(0xffFFB74D);
 
   // =========================
   // Pagination

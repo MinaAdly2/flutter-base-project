@@ -3,7 +3,7 @@ import 'package:flutter_base_project/core/theme/theme_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {
-  final BaseThemeRepository themeRepository;
+  final ThemeRepository themeRepository;
 
   ThemeCubit(this.themeRepository) : super(ThemeMode.system) {
     getSavedThemeMode();

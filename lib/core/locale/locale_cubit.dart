@@ -7,7 +7,7 @@ import 'package:flutter_base_project/core/locale/locale_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LocaleCubit extends Cubit<Locale> {
-  final BaseLocaleRepository localeRepository;
+  final LocaleRepository localeRepository;
 
   LocaleCubit(this.localeRepository) : super(const Locale(codeEn)) {
     getDefaultLocale();

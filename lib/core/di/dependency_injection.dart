@@ -26,14 +26,14 @@ void setupDependencyInjection() {
   );
 
   // Locale
-  getIt.registerLazySingleton<BaseLocaleRepository>(
-    () => LocaleRepository(preferenceManager: getIt()),
+  getIt.registerLazySingleton<LocaleRepository>(
+    () => LocaleRepositoryImpl(preferenceManager: getIt()),
   );
   getIt.registerFactory<LocaleCubit>(() => LocaleCubit(getIt()));
 
   // Theme
-  getIt.registerLazySingleton<BaseThemeRepository>(
-    () => ThemeRepository(preferenceManager: getIt()),
+  getIt.registerLazySingleton<ThemeRepository>(
+    () => ThemeRepositoryImpl(preferenceManager: getIt()),
   );
   getIt.registerFactory<ThemeCubit>(() => ThemeCubit(getIt()));
 }
